@@ -1535,7 +1535,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* her own page: turn to it and light up her piece */
 const spotlight=w=>{go(w[1]);setTimeout(()=>{document.querySelectorAll('.me').forEach(e=>e.classList.remove('me'));
   const by=[...document.querySelectorAll('.by')].find(b=>b.textContent.includes(w[0]));if(!by)return;
-  let card=w[1]===11?by:(by.closest('.poem,.dua,.say,.facts,.pts,.ques,.pq')||by.parentElement);if(card.classList.contains('in'))card=by.previousElementSibling||by;card.classList.add('me');chime()},1300)};
+  let card=w[1]===11?by:(by.closest('.poem,.dua,.say,.facts,.pts,.ques,.pq')||by.parentElement);if(card.classList.contains('in'))card=by.previousElementSibling||by;card.classList.add('me');chime();setTimeout(()=>autoVoice('mine'),700)},1300)};
 const askWriter=list=>{const one=list.length===1;
   modal(`<div class="pk">✨ Your words are in this issue!</div>
     <h3 dir="rtl" lang="ar" class="arh">${one?'هل أنتِ '+esc(list[0][0])+'؟':'أيّهما أنتِ؟'}</h3>
@@ -1600,7 +1600,7 @@ const showCert=async()=>{const name=nm||'Little Scholar';const c=await certDraw(
   modal(`<div class="pk">🎉 You did it!</div><img class="certimg" src="${certURL}" alt="Certificate of Achievement for ${esc(name)}">
     <p lang="ar" dir="rtl" class="par">احفظي الشهادة وأرسليها لمعلمتك</p>
     <div class="pbtns">${canShare?'<button class="gbtn" id="certShare">Send it to my teacher</button>':''}<a class="gbtn" id="certSave" href="${certURL}" download="my-certificate.png">Save the certificate</a>${nm?'':'<button class="lbtn" id="certName">Add my name first</button>'}<button class="lbtn" data-x>Close</button></div>`);
-  tada();confetti();
+  tada();confetti();setTimeout(()=>autoVoice('cert'),900);
   const sh=$('#certShare');sh&&sh.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:'My certificate',text:'I finished every activity in The Little Scholar, Issue 01!'})}catch(e){}});
   const cn=$('#certName');cn&&cn.addEventListener('click',()=>{unmodal();go(2);setTimeout(()=>owner.focus(),1300)})};
 
